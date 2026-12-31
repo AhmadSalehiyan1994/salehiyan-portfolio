@@ -6,7 +6,7 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.salehiyan.com").replace(/\/$/, "");
 
 /** ISO date of the last content update. Shown in the footer and on /legal/privacy. */
-export const lastUpdated = "2026-11-14";
+export const lastUpdated = "2026-12-31";
 
 export type ExperienceItem = {
   role: string;
@@ -79,10 +79,18 @@ export const siteContent = {
     orcid: "https://orcid.org/0009-0009-2877-8715",
     // Verified account owns the portfolio repository and has two public repositories.
     github: "https://github.com/AhmadSalehiyan1994",
-    image: "/images/ahmad-salehiyan.webp",
+    image: "/images/ahmad-salehiyan-portrait.jpg",
     imageAlt: "Portrait of Ahmad Salehiyan",
-    imageWidth: 900,
-    imageHeight: 1549,
+    imageWidth: 1348,
+    imageHeight: 1819,
+    imageCredit: {
+      creator: "Sina Aghakhani",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Ahmad_Salehiyan.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Ahmad_Salehiyan.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      licenseName: "CC BY-SA 4.0",
+      note: "AI-edited portrait.",
+    },
   },
 
   documents: {

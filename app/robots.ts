@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", disallow: ["/api/", "/admin/", "/polls"] },
       { userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"], disallow: ["/api/", "/admin/", "/polls"] },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [`${baseUrl}/sitemap.xml`, `${baseUrl}/image-sitemap.xml`],
     host: new URL(baseUrl).host,
   };
 }

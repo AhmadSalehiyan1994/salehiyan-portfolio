@@ -42,6 +42,8 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // The 280px portrait can use an exact 2x image on common mobile screens.
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 560],
     remotePatterns: [],
   },
   async redirects() {

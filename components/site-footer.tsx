@@ -24,7 +24,7 @@ export function SiteFooter() {
           <div>
             <p className="font-semibold text-foreground">{person.name}</p>
             <p className="mt-1 text-muted-foreground">{person.title}, {person.affiliation}</p>
-            <a href={`mailto:${person.email}`} className={linkClass}>
+            <a href={`mailto:${person.email}`} className={`${linkClass} underline`}>
               {person.email}
             </a>
           </div>

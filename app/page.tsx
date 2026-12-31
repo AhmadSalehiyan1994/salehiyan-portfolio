@@ -17,7 +17,7 @@ import { TalkList } from "@/components/talk-list";
 import { profileLinks, siteContent, siteMetadata, sortedNews } from "@/lib/content";
 import { featuredProjects } from "@/lib/projects";
 import { jobMarketPaper, researchThemes, selectedPublications, sortedTalks } from "@/lib/research";
-import { profilePageJsonLd, websiteJsonLd } from "@/lib/seo";
+import { portraitJsonLd, profilePageJsonLd, websiteJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function HomePage() {
 
   return (
     <>
-      <SeoJsonLd data={[profilePageJsonLd(), websiteJsonLd()]} />
+      <SeoJsonLd data={[profilePageJsonLd(), websiteJsonLd(), portraitJsonLd()]} />
 
       {/* 1. Hero */}
       <section id="welcome" aria-labelledby="hero-heading" className="border-b border-border/40 px-4 py-12 sm:px-6 md:py-20">
@@ -74,9 +74,10 @@ export default function HomePage() {
               </ArrowLink>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[280px] md:col-span-4 md:max-w-none">
+          <figure id="portrait" className="mx-auto w-full max-w-[280px] md:col-span-4 md:max-w-none">
             <Image
               src={person.image}
+              overrideSrc={person.image}
               alt={person.imageAlt}
               width={person.imageWidth}
               height={person.imageHeight}
@@ -84,7 +85,14 @@ export default function HomePage() {
               className="h-auto w-full rounded-2xl"
               priority
             />
-          </div>
+            <figcaption className="mt-3 text-xs leading-6 text-muted-foreground">
+              Photo: {person.imageCredit.creator}.{" "}
+              <a href={person.imageCredit.sourceUrl} className="underline underline-offset-4 hover:text-foreground">Wikimedia Commons</a>
+              {" · "}
+              <a href={person.imageCredit.licenseUrl} rel="license" className="underline underline-offset-4 hover:text-foreground">{person.imageCredit.licenseName}</a>
+              <span className="block">{person.imageCredit.note}</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

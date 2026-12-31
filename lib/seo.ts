@@ -99,6 +99,33 @@ export function personJsonLd() {
   };
 }
 
+/** Photo licensing and identity match the visible homepage credit and Commons record. */
+export function portraitJsonLd() {
+  const { person } = siteContent;
+  const credit = person.imageCredit;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "@id": `${baseUrl}/#portrait`,
+    name: person.imageAlt,
+    caption: person.imageAlt,
+    description: `${person.imageAlt}. ${credit.note}`,
+    url: absoluteUrl(person.image),
+    contentUrl: absoluteUrl(person.image),
+    sameAs: credit.originalUrl,
+    width: person.imageWidth,
+    height: person.imageHeight,
+    encodingFormat: "image/jpeg",
+    creator: { "@type": "Person", name: credit.creator },
+    creditText: credit.creator,
+    copyrightNotice: credit.creator,
+    license: credit.licenseUrl,
+    acquireLicensePage: credit.sourceUrl,
+    about: { "@id": `${baseUrl}/#person` },
+    representativeOfPage: true,
+  };
+}
+
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -125,6 +152,7 @@ export function profilePageJsonLd() {
     inLanguage: "en-US",
     isPartOf: { "@id": `${baseUrl}/#website` },
     mainEntity: personJsonLd(),
+    primaryImageOfPage: { "@id": `${baseUrl}/#portrait` },
   };
 }
 

@@ -1,5 +1,9 @@
 # Search visibility
 
+## December 31, 2026 portrait update
+
+The homepage now uses the exact CC BY-SA 4.0 portrait from Wikimedia Commons, with visible photographer credit, license/source links, and the existing AI-edit disclosure. Matching ImageObject metadata connects this image to the homepage's Person identity. `/image-sitemap.xml`, advertised in robots.txt, exposes the portrait's full-size URL to image crawlers. Attribution, provenance, and maintenance details are recorded in [PORTRAIT.md](./PORTRAIT.md).
+
 ## Website changes, November 10, 2026
 
 - Descriptive titles identify Ahmad Salehiyan and his reinforcement learning and optimization research.
