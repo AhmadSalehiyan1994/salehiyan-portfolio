@@ -63,7 +63,7 @@ Draft articles in `lib/articles.ts` have `draft: true`. A draft is not listed on
 
 ## After any content change
 
-Update `lastUpdated` at the top of `lib/content.ts`. It feeds the footer, the privacy page, and the sitemap.
+Update `lastUpdatedAt` at the top of `lib/content.ts` with the recorded content-update time in ISO 8601 format, including its time zone (for example `2026-12-31T16:14:29-06:00`). Structured data needs this full datetime. The calendar-only `lastUpdated` value is derived automatically for the footer, privacy page, and sitemap. This is the website content-update time, not the date a photograph was taken.
 
 Run `npm run check`, `npm run build`, and `npm run seo:audit` before you push. The SEO audit needs Chrome installed; set `CHROME_PATH` if it is not detected automatically.
 

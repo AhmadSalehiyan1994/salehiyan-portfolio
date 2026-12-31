@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { lastUpdated, siteContent, siteMetadata } from "@/lib/content";
+import { lastUpdatedAt, siteContent, siteMetadata } from "@/lib/content";
 import { publications, isPublished, type Publication } from "@/lib/research";
 import type { Article } from "@/lib/articles";
 import type { Project } from "@/lib/projects";
@@ -148,7 +148,7 @@ export function profilePageJsonLd() {
     url: `${baseUrl}/`,
     name: siteMetadata.title,
     description: siteMetadata.description,
-    dateModified: lastUpdated,
+    dateModified: lastUpdatedAt,
     inLanguage: "en-US",
     isPartOf: { "@id": `${baseUrl}/#website` },
     mainEntity: personJsonLd(),
@@ -202,7 +202,7 @@ export function projectJsonLd(project: Project) {
     about: project.domain,
     keywords: project.stack,
     creativeWorkStatus: project.status,
-    dateModified: lastUpdated,
+    dateModified: lastUpdatedAt,
     author: { "@type": "Person", "@id": `${baseUrl}/#person`, name: siteContent.person.name, url: `${baseUrl}/` },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     citation: publications.filter((publication) => publication.project === project.slug).map((publication) => ({
