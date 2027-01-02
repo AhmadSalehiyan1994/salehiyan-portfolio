@@ -15,7 +15,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install
@@ -23,6 +23,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
 
       - name: Typecheck
         run: npm run typecheck
@@ -38,11 +41,16 @@ jobs:
       - name: Audit all public pages for SEO regressions
         run: npm run seo:audit
 
+      - name: Audit accessibility, navigation, and simulated contact submissions
+        run: npm run ui:audit
+
       - name: Save SEO audit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: seo-audit
-          path: .next/seo-audit.json
+          path: |
+            .next/seo-audit.json
+            .next/interaction-review.json
           if-no-files-found: ignore
           retention-days: 14

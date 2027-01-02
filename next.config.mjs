@@ -36,9 +36,7 @@ const legacyFolders = [
 });
 
 const nextConfig = {
-  experimental: {
-    typedRoutes: true,
-  },
+  typedRoutes: true,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
@@ -93,10 +91,6 @@ const nextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
           { key: "Content-Security-Policy", value: csp },
         ],
-      },
-      {
-        source: "/_next/static/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
         source: "/images/:path*",

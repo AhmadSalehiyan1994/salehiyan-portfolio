@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AdminPollsPage() {
-  const session = getMemberSession();
+export default async function AdminPollsPage() {
+  const session = await getMemberSession();
 
   if (session.role !== "admin") {
     return (

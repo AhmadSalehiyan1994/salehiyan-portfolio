@@ -68,7 +68,7 @@ try {
   const paths = locations.map((location) => new URL(location).pathname);
   const chrome = process.env.CHROME_PATH || Launcher.getInstallations()[0];
   assert(chrome, "Install Chrome or set CHROME_PATH to run the SEO audit.");
-  browser = await puppeteer.launch({ executablePath: chrome, headless: "new", args: ["--no-first-run", "--no-default-browser-check"] });
+  browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-first-run", "--no-default-browser-check"] });
   const page = await browser.newPage();
   // A crawler must receive useful content even without JavaScript execution.
   await page.setJavaScriptEnabled(false);

@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: { code: "AUTH_REQUIRED", message: "Sign in required." } }, { status: 401 });
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json({ ok: false, error: { code: "INVALID_CSRF", message: "Invalid CSRF token." } }, { status: 403 });
   }
 

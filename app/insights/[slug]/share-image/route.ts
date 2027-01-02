@@ -12,8 +12,8 @@ export function generateStaticParams() {
   return publishedArticles().map((article) => ({ slug: article.slug }));
 }
 
-export async function GET(_request: Request, { params }: { params: { slug: string } }) {
-  const article = getArticle(params.slug);
+export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const article = getArticle((await params).slug);
   if (!article || article.draft) return new Response("Not found", { status: 404 });
 
   const image = await readFile(join(process.cwd(), "public", article.heroImage.slice(1)));

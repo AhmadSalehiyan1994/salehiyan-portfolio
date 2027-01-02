@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PollsPage() {
-  const isLoggedIn = Boolean(cookies().get("member_session")?.value);
+export default async function PollsPage() {
+  const isLoggedIn = Boolean((await cookies()).get("member_session")?.value);
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">

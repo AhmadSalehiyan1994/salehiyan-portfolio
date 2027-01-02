@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json(
       {
         ok: false,

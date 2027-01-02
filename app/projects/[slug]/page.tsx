@@ -11,7 +11,7 @@ import { getProjectBySlug, projects } from "@/lib/projects";
 import { breadcrumbJsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
 
 type ProjectDetailPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export const dynamicParams = false;
@@ -20,8 +20,8 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: ProjectDetailPageProps): Metadata {
-  const project = getProjectBySlug(params.slug);
+export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
+  const project = getProjectBySlug((await params).slug);
   if (!project) return { title: "Page not found | Ahmad Salehiyan" };
   return pageMetadata({
     title: `${project.shortTitle} | Ahmad Salehiyan`,
@@ -35,8 +35,8 @@ function isExternal(href: string) {
   return href.startsWith("http");
 }
 
-export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
-  const project = getProjectBySlug(params.slug);
+export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  const project = getProjectBySlug((await params).slug);
   if (!project) notFound();
 
   const h2 = "text-xl font-semibold tracking-tight text-foreground";

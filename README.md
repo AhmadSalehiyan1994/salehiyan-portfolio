@@ -18,7 +18,7 @@
 
  ## 1) Executive Summary (What this site is)
 
- - **Framework**: Next.js 14 (App Router) + TypeScript + Tailwind.
+ - **Framework**: Next.js 16 (App Router) + TypeScript + Tailwind.
  - **Primary product**: Professional portfolio, project case studies, and insight articles.
  - **Main conversion path**: Contact via Formspree + direct professional links.
  - **Current public focus**: Fast, stable portfolio experience with strong SEO.
@@ -155,7 +155,12 @@
  npm run typecheck
  npm run test
  npm run build
+ npm run seo:audit
+ npm run ui:audit
+ npm audit
  ```
+
+ `ui:audit` starts a local production server and tests navigation, responsive layouts, accessibility, and contact-form responses. All Formspree requests are intercepted; no test messages are sent.
 
  Favicon refresh workflow:
 
@@ -922,7 +927,7 @@ This section documents how the backend is implemented today, how to run it safel
 ## 1) Backend Stack and Runtime
 
 - Framework: Next.js App Router route handlers under `app/api/**`
-- Runtime: Node.js 20+ (aligned with CI workflows)
+- Runtime: Node.js 24 (aligned with CI workflows and `.nvmrc`)
 - Database: PostgreSQL via `pg` connection pool
 - Auth: JWT session cookie (`member_session`) + CSRF double-submit token (`csrf_token`)
 - Passwords: `bcryptjs` with cost factor 12

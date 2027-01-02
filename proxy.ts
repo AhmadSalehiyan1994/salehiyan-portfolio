@@ -8,7 +8,7 @@ const disabledPathPrefixes = [
   "/api/admin",
 ];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isDisabled = disabledPathPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 

@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json(
       { ok: false, error: { code: "INVALID_CSRF", message: "Security validation failed." } },
       { status: 403 },

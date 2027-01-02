@@ -6,7 +6,7 @@ import { articles, getArticle } from "@/lib/articles";
 import { articleJsonLd, articlePreviewImage, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 type ArticlePageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export const dynamicParams = false;
@@ -34,8 +34,8 @@ const descriptions: Record<string, string> = {
   "attack-detection-as-a-decision-problem": "Draft. False data injection detection in smart water systems with a Transformer encoder and a reinforcement learning agent.",
 };
 
-export function generateMetadata({ params }: ArticlePageProps): Metadata {
-  const article = getArticle(params.slug);
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const article = getArticle((await params).slug);
   if (!article) return { title: "Page not found | Ahmad Salehiyan" };
   return pageMetadata({
     title: `${shortTitles[article.slug] || article.title} | Ahmad Salehiyan`,
@@ -49,8 +49,8 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
   });
 }
 
-export default function ArticlePage({ params }: ArticlePageProps) {
-  const article = getArticle(params.slug);
+export default async function ArticlePage({ params }: ArticlePageProps) {
+  const article = getArticle((await params).slug);
   if (!article) notFound();
 
   return (

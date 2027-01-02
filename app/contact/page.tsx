@@ -51,6 +51,9 @@ export default function ContactPage() {
             <h2 id="form-heading" className="text-2xl font-semibold tracking-tight text-foreground">
               Send a message
             </h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              For a role, include the team, position, and expected start date. For collaboration, include the research topic or relevant paper.
+            </p>
             <div className="mt-4">
               <ContactForm idPrefix="contact-page" />
             </div>

@@ -5,14 +5,14 @@ import { validateCsrf } from "@/lib/csrf";
 import { parseBody, commentModerateSchema } from "@/lib/validation";
 import { writeAdminAuditLog } from "@/lib/audit-log";
 
-export async function POST(request: Request, { params }: { params: { commentId: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ commentId: string }> }) {
   const session = await getVerifiedMemberSession();
 
   if (session.role !== "admin") {
     return NextResponse.json({ ok: false, error: { code: "FORBIDDEN", message: "Admin required." } }, { status: 403 });
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json({ ok: false, error: { code: "INVALID_CSRF", message: "Invalid CSRF token." } }, { status: 403 });
   }
 
@@ -24,7 +24,7 @@ export async function POST(request: Request, { params }: { params: { commentId: 
         actorRole: session.role,
         action: "comment_moderate",
         targetType: "poll_comment",
-        targetId: params.commentId,
+        targetId: (await params).commentId,
         status: "failed",
         metadata: { reason: "invalid_action" },
       });
@@ -42,7 +42,7 @@ export async function POST(request: Request, { params }: { params: { commentId: 
         where id = $2
         returning id, status;
       `,
-      [nextStatus, params.commentId],
+      [nextStatus, (await params).commentId],
     );
 
     if ((updated.rowCount ?? 0) === 0) {
@@ -54,7 +54,7 @@ export async function POST(request: Request, { params }: { params: { commentId: 
       actorRole: session.role,
       action: "comment_moderate",
       targetType: "poll_comment",
-      targetId: params.commentId,
+      targetId: (await params).commentId,
       status: "success",
       metadata: { action, nextStatus },
     });
@@ -66,7 +66,7 @@ export async function POST(request: Request, { params }: { params: { commentId: 
       actorRole: session.role,
       action: "comment_moderate",
       targetType: "poll_comment",
-      targetId: params.commentId,
+      targetId: (await params).commentId,
       status: "failed",
       metadata: { reason: error instanceof Error ? error.message : "unknown" },
     });

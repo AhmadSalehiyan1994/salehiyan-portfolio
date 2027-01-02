@@ -4,7 +4,7 @@ import { getVerifiedMemberSession } from "@/lib/member-session";
 import { validateCsrf } from "@/lib/csrf";
 import { parseBody, voteSchema } from "@/lib/validation";
 
-export async function POST(request: Request, { params }: { params: { pollId: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ pollId: string }> }) {
   const session = await getVerifiedMemberSession();
 
   if (!session.memberId) {
@@ -20,7 +20,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
     );
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json(
       {
         ok: false,
@@ -62,7 +62,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
           from polls
           where id = $1;
         `,
-        [params.pollId],
+        [(await params).pollId],
       );
 
       if (pollResult.rowCount === 0) {
@@ -130,7 +130,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
           from poll_options
           where poll_id = $1 and id = any($2::int[]);
         `,
-        [params.pollId, optionIds],
+        [(await params).pollId, optionIds],
       );
 
       if (validOptions.rowCount !== optionIds.length) {
@@ -154,7 +154,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
           on conflict (poll_id, member_id) do nothing
           returning id;
         `,
-        [params.pollId, session.memberId],
+        [(await params).pollId, session.memberId],
       );
 
       if (ballotResult.rowCount === 0) {
@@ -189,7 +189,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
           insert into poll_notifications (member_id, type, title, body, metadata)
           values ($1, 'vote_recorded', 'Vote recorded', 'Your poll vote was submitted successfully.', jsonb_build_object('pollId', $2));
         `,
-        [session.memberId, params.pollId],
+        [session.memberId, (await params).pollId],
       );
 
       await pollClient.query(

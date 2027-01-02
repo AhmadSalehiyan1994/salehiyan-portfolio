@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getMemberSession } from "@/lib/member-session";
 
-export default function AdminOperationsPage() {
-  const session = getMemberSession();
+export default async function AdminOperationsPage() {
+  const session = await getMemberSession();
 
   if (session.role !== "admin") {
     return (

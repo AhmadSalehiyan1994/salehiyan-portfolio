@@ -4,7 +4,7 @@ import { clearAuthCookies, verifySessionToken } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
 export async function POST() {
-  const token = cookies().get("member_session")?.value;
+  const token = (await cookies()).get("member_session")?.value;
   if (token) {
     const decoded = verifySessionToken(token);
     if (decoded?.sub) {

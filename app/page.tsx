@@ -69,6 +69,9 @@ export default function HomePage() {
                   Industry Resume
                 </DownloadLink>
               ) : null}
+              <Link href="/contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-6")}>
+                Contact me
+              </Link>
               <ArrowLink href="/publications" className="px-2 text-base">
                 Publications
               </ArrowLink>

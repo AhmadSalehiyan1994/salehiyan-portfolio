@@ -6,7 +6,7 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.salehiyan.com").replace(/\/$/, "");
 
 /** Recorded content-release time, including its time zone, for structured data. */
-export const lastUpdatedAt = "2026-12-31T16:14:29-06:00";
+export const lastUpdatedAt = "2027-01-02T00:21:49-06:00";
 /** Calendar date shown in the footer, privacy page, and sitemap. */
 export const lastUpdated = lastUpdatedAt.slice(0, 10);
 

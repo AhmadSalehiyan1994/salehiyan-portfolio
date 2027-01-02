@@ -1,4 +1,5 @@
 import type { FigureKey } from "@/lib/projects";
+import type { JSX } from "react";
 
 // Diagrams are drawn from the method descriptions only. They show structure, not results.
 // Connectors are plain lines (no arrowheads). Flow reads from top to bottom.

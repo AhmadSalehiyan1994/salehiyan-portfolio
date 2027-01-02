@@ -17,18 +17,17 @@ const navItems = [
 ] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  return <HeaderContent key={pathname} pathname={pathname} />;
+}
+
+function HeaderContent({ pathname }: { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const cvRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
   const { documents, person } = siteContent;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-
-  useEffect(() => {
-    setIsOpen(false);
-    setCvOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!cvOpen) return;

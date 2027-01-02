@@ -9,8 +9,8 @@ type MemberSession = {
   name?: string;
 };
 
-export function getMemberSession(): MemberSession {
-  const cookieStore = cookies();
+export async function getMemberSession(): Promise<MemberSession> {
+  const cookieStore = await cookies();
 
   const token = cookieStore.get("member_session")?.value;
   if (!token) {
@@ -30,7 +30,7 @@ export function getMemberSession(): MemberSession {
 }
 
 export async function getVerifiedMemberSession(): Promise<MemberSession> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get("member_session")?.value;
 
   if (!token) {

@@ -5,7 +5,7 @@ import { validateCsrf } from "@/lib/csrf";
 import { commentCreateSchema, parseBody } from "@/lib/validation";
 import { parsePagination } from "@/lib/pagination";
 
-export async function GET(request: Request, { params }: { params: { pollId: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ pollId: string }> }) {
   try {
     const db = getDb();
     const { searchParams } = new URL(request.url);
@@ -26,7 +26,7 @@ export async function GET(request: Request, { params }: { params: { pollId: stri
         limit $2
         offset $3;
       `,
-      [params.pollId, pageSize, offset],
+      [(await params).pollId, pageSize, offset],
     );
 
     const count = await db.query(
@@ -35,7 +35,7 @@ export async function GET(request: Request, { params }: { params: { pollId: stri
         from poll_comments
         where poll_id = $1 and status = 'approved';
       `,
-      [params.pollId],
+      [(await params).pollId],
     );
 
     const total = Number(count.rows[0]?.total ?? 0);
@@ -65,7 +65,7 @@ export async function GET(request: Request, { params }: { params: { pollId: stri
   }
 }
 
-export async function POST(request: Request, { params }: { params: { pollId: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ pollId: string }> }) {
   const session = await getVerifiedMemberSession();
 
   if (!session.memberId) {
@@ -78,7 +78,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
     );
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json(
       {
         ok: false,
@@ -111,7 +111,7 @@ export async function POST(request: Request, { params }: { params: { pollId: str
         values ($1, $2, $3, 'pending')
         returning id, body, status, created_at;
       `,
-      [params.pollId, session.memberId, text],
+      [(await params).pollId, session.memberId, text],
     );
 
     return NextResponse.json({ ok: true, data: result.rows[0] });

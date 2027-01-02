@@ -3,14 +3,14 @@ import { getDb } from "@/lib/db";
 import { getVerifiedMemberSession } from "@/lib/member-session";
 import { validateCsrf } from "@/lib/csrf";
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getVerifiedMemberSession();
 
   if (!session.memberId) {
     return NextResponse.json({ ok: false, error: { code: "AUTH_REQUIRED", message: "Sign in required." } }, { status: 401 });
   }
 
-  if (!validateCsrf(request)) {
+  if (!(await validateCsrf(request))) {
     return NextResponse.json({ ok: false, error: { code: "INVALID_CSRF", message: "Invalid CSRF token." } }, { status: 403 });
   }
 
@@ -22,7 +22,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
       where id = $1 and member_id = $2
       returning id, is_read;
     `,
-    [params.id, session.memberId],
+    [(await params).id, session.memberId],
   );
 
   if ((result.rowCount ?? 0) === 0) {

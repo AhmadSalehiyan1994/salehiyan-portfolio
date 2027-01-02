@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getVerifiedMemberSession } from "@/lib/member-session";
 
-export async function GET(_request: Request, { params }: { params: { pollId: string } }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ pollId: string }> }) {
   try {
     const db = getDb();
     const session = await getVerifiedMemberSession();
@@ -13,7 +13,7 @@ export async function GET(_request: Request, { params }: { params: { pollId: str
         from polls
         where id = $1;
       `,
-      [params.pollId],
+      [(await params).pollId],
     );
 
     if (pollResult.rowCount === 0) {
@@ -35,7 +35,7 @@ export async function GET(_request: Request, { params }: { params: { pollId: str
             from poll_ballots
             where poll_id = $1 and member_id = $2;
           `,
-          [params.pollId, session.memberId],
+          [(await params).pollId, session.memberId],
         )
       : { rowCount: 0 };
 
@@ -81,13 +81,13 @@ export async function GET(_request: Request, { params }: { params: { pollId: str
         group by o.id
         order by o.position;
       `,
-      [params.pollId],
+      [(await params).pollId],
     );
 
     return NextResponse.json({
       ok: true,
       data: {
-        pollId: params.pollId,
+        pollId: (await params).pollId,
         title: poll.title,
         status: poll.status,
         hasVoted,
